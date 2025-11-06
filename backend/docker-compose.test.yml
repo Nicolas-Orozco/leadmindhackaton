@@ -1,0 +1,23 @@
+
+services:
+  test-db:
+    image: postgres:13-alpine
+    container_name: app-db-test
+    ports:
+      - "5434:5432"
+    env_file:
+      - .env.test
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U abel -d test_qualifier"]
+      interval: 5s
+      retries: 5
+  app:
+    command: ['pytest', '-v']
+    depends_on:
+      - test-db
+    env_file:
+      - .env.test
+    build: .
+    volumes:
+      - .:/tests
+    

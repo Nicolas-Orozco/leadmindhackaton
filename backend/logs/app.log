@@ -1,0 +1,3 @@
+2025-11-05 13:08:43 | INFO     | app.core.logger.logging_config:configure_logger:37 - ✅ Loguru configurado correctamente.
+2025-11-05 13:08:43 | INFO     | app.main:lifespan:19 - Starting the API.. 🚀
+2025-11-05 13:08:43 | INFO     | app.main:lifespan:24 - Databases succesfully started ✅.

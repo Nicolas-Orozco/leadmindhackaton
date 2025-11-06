@@ -1,0 +1,34 @@
+
+services:
+  db:
+    image: postgres:15
+    container_name: qualifier-db
+    build: 
+      context: .
+      dockerfile: Dockerfile.db
+    environment:
+      POSTGRES_USER: abel
+      POSTGRES_PASSWORD: angelita
+      POSTGRES_DB: qualifier
+    ports:
+      - "5432:5432"
+    volumes:
+      - qualifier_data:/var/lib/postgresql/data
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    container_name: qualifier-app
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    volumes:
+      - .:/app
+
+volumes:
+  qualifier_data:
